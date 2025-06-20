@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beyond the Pitch</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+      background: #f9fafb;
+    }
+    input, select, button {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      font-size: 1rem;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #output {
+      white-space: pre-wrap;
+      background: white;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Beyond the Pitch</h1>
+  <input id="repCompany" placeholder="Your Company Website (e.g. https://salesintel.io)" />
+  <input id="linkedin" placeholder="Target's LinkedIn Profile URL" />
+  <input id="targetCompany" placeholder="Target Company Website URL" />
+  <select id="style">
+    <option value="Sandler: Upfront Contract">Sandler: Upfront Contract</option>
+    <option value="Permission-Based Opener">Permission-Based Opener</option>
+    <option value="Confident Value-Led">Confident Value-Led</option>
+    <option value="Pattern Interrupt">Pattern Interrupt</option>
+    <option value="Soft CTA">Soft CTA</option>
+    <option value="Direct Pitch">Direct Pitch</option>
+  </select>
+  <button onclick="generate()">Generate Pitch</button>
+  <div id="output"></div>
+
+  <script>
+    async function generate() {
+      const repCompany = document.getElementById('repCompany').value;
+      const linkedin = document.getElementById('linkedin').value;
+      const targetCompany = document.getElementById('targetCompany').value;
+      const style = document.getElementById('style').value;
+
+      document.getElementById('output').innerText = 'Generating...';
+
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repCompany, linkedin, targetCompany, style })
+      });
+
+      const data = await response.json();
+      document.getElementById('output').innerText = data.output || 'No response.';
+    }
+  </script>
+</body>
+</html>
